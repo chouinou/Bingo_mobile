@@ -25,11 +25,8 @@ Ouvrez votre terminal (`Ctrl + Alt + T`) et exécutez les commandes suivantes po
 sudo apt-get update -y && sudo apt-get upgrade -y
 sudo apt-get install -y curl git unzip xz-utils zip libglu1-mesa
 ```
-
 ---
-
 ## 📦 2. Installer et configurer le SDK Flutter & Dart
-
 ### 📥 Télécharger et extraire le SDK
 1. Rendez-vous sur la page d'installation manuelle pour télécharger la **dernière version stable** du SDK Flutter :  
    👉 [Télécharger le SDK Flutter (Linux)](https://docs.flutter.dev/install/manual)
@@ -41,10 +38,8 @@ sudo apt-get install -y curl git unzip xz-utils zip libglu1-mesa
    ```bash
    tar -xf ~/Downloads/flutter_linux_3.50.0-stable.tar.xz -C ~/develop/
    ```
-
 ### 🔗 Ajouter Flutter à votre variable `PATH`
 Ajouter le dossier `bin` de Flutter à votre `PATH` vous permet d'exécuter les commandes `flutter` et `dart` depuis n'importe quel terminal.
-
 1. **Vérifiez votre shell par défaut** en exécutant :
    ```bash
    echo \$SHELL
@@ -58,25 +53,73 @@ Ajouter le dossier `bin` de Flutter à votre `PATH` vous permet d'exécuter les 
    ```bash
    source ~/.bashrc
    ```
-
 ### ✅ Valider l'installation du SDK
 Vérifiez que les commandes `flutter` et `dart` sont bien reconnues par votre terminal :
-
 ```bash
 flutter --version
 dart --version
 ```
-
 ---
-
 ## 💻 3. Installer l'IDE (VS Code ou Android Studio)
-
 1. Installez **Visual Studio Code** ou **Android Studio**.
 2. Ajoutez l'extension officielle **Flutter** (elle installera automatiquement l'extension **Dart**).
-
 ### 🩺 Diagnostic final avec Flutter Doctor
 Exécutez la commande suivante pour vérifier l'état global de votre environnement et identifier les éventuels composants manquants :
-
 ```bash
 flutter doctor
 ```
+## 🛠️ 1. Installer les prérequis système sur MacOS
+## 🍏 Installation de Flutter & Dart sur macOS
+
+> 🔗 **Documentation officielle :** [Installer Flutter manuellement sur macOS](https://flutter.dev)
+---
+### 🛠️ 1. Installer les prérequis système
+1. **Installer les outils en ligne de commande Xcode** *(inclut Git)* :  
+   Ouvrez votre terminal et exécutez la commande suivante :
+   ```bash
+   xcode-select --install
+   ```
+   > 💡 *Une fenêtre de confirmation s'affiche : cliquez sur **Installer**, puis sur **Terminé** une fois l'opération achevée. Si Git est déjà installé sur votre Mac, vous pouvez passer cette étape.*
+
+2. **Installer un éditeur de code (IDE)** :  
+   Téléchargez **Visual Studio Code**, **Android Studio** ou **Xcode** selon vos plateformes cibles.
+---
+### 📦 2. Télécharger et extraire le SDK Flutter
+> ⚠️ **Note pour les Mac Intel :** Flutter déprécie progressivement la prise en charge des processeurs Intel (x64). Les futures versions nécessiteront une puce **Apple Silicon (M1/M2/M3/M4)**.
+1. **Vérifier l'architecture de votre Mac :**  
+   Cliquez sur le menu **Apple () > À propos de ce Mac** et repérez la ligne **Puce** (*Apple Silicon / ARM64*) ou **Processeur** (*Intel*).
+2. **Télécharger l'archive correspondante :**  
+   Récupérez la dernière version stable sur l'[archive officielle du SDK Flutter](https://flutter.dev).
+3. **Créer un dossier dédié et extraire le SDK :**  
+   Créez le répertoire `~/develop/` et décompressez l'archive `.zip` téléchargée *(adaptez le nom du fichier selon votre version et votre puce)* :
+   ```bash
+   mkdir -p ~/develop
+   unzip ~/Downloads/flutter_macos_3.50.0-stable.zip -d ~/develop/
+   ```
+---
+### 🔗 3. Ajouter Flutter à votre variable `PATH` (Zsh)
+> 💡 *Ces étapes concernent **Zsh**, le shell par défaut sur macOS.*
+1. **Ajouter le dossier `bin` de Flutter à votre fichier `~/.zprofile` :**  
+   Exécutez cette commande pour créer ou mettre à jour le fichier automatiquement :
+   ```bash
+   echo 'export PATH="HOME/develop/flutter/bin:PATH"' >> ~/.zprofile
+   ```
+   > ⚠️ *Si vous avez extrait Flutter dans un autre dossier, remplacez `$HOME/develop/flutter/bin` par votre chemin absolu.*
+2. **Appliquer les modifications :**  
+   Rechargez votre profil Zsh (ou fermez et rouvrez complètement votre terminal et vos IDE) :
+   ```bash
+   source ~/.zprofile
+   ```
+---
+### ✅ 4. Valider l'installation
+
+1. **Vérifier les versions de Flutter et Dart :**
+   ```bash
+   flutter --version
+   dart --version
+   ```
+2. **Lancer le diagnostic complet :**
+   ```bash
+   flutter doctor
+   ```
+---
