@@ -1,17 +1,70 @@
-# bingo_mobile
+# 🚀 Guide d'installation de Flutter & Dart sur Ubuntu
 
-Internal Scheduling & Workflow Automation App
+> 💡 **Note :** Selon votre système d'exploitation, l'installation peut différer car **Flutter** et **Dart** doivent être installés nativement sur votre machine.
+> 🔗 **Documentation officielle :** [Installer Flutter avec VS Code](https://docs.flutter.dev/install/with-vs-code)
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 🛠️ 1. Installer les prérequis système sur Ubuntu
 
-A few resources to get you started if this is your first Flutter project:
+Ouvrez votre terminal (`Ctrl + Alt + T`) et exécutez les commandes suivantes pour mettre à jour le système et installer les outils indispensables :
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+sudo apt-get update -y && sudo apt-get upgrade -y
+sudo apt-get install -y curl git unzip xz-utils zip libglu1-mesa
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## 📦 2. Installer et configurer le SDK Flutter & Dart
+
+### 📥 Télécharger et extraire le SDK
+1. Rendez-vous sur la page d'installation manuelle pour télécharger la **dernière version stable** du SDK Flutter :  
+   👉 [Télécharger le SDK Flutter (Linux)](https://docs.flutter.dev/install/manual)
+2. Créez un répertoire dédié pour stocker le SDK (par exemple `~/develop/`) :
+   ```bash
+   mkdir -p ~/develop
+   ```
+3. Extrayez l'archive `.tar.xz` téléchargée dans ce dossier *(adaptez le nom du fichier selon la version téléchargée)* :
+   ```bash
+   tar -xf ~/Downloads/flutter_linux_3.50.0-stable.tar.xz -C ~/develop/
+   ```
+
+### 🔗 Ajouter Flutter à votre variable `PATH`
+Ajouter le dossier `bin` de Flutter à votre `PATH` vous permet d'exécuter les commandes `flutter` et `dart` depuis n'importe quel terminal.
+
+1. **Vérifiez votre shell par défaut** en exécutant :
+   ```bash
+   echo \$SHELL
+   ```
+2. **Ajoutez le chemin du SDK à votre profil** *(exemple pour **Bash**, le shell par défaut d'Ubuntu)* :
+   ```bash
+   echo 'export PATH="HOME/develop/flutter/bin:PATH"' >> ~/.bashrc
+   ```
+   > ⚠️ *Si vous avez extrait Flutter ailleurs, remplacez `$HOME/develop/flutter/bin` par votre chemin absolu.*
+3. **Rechargez votre configuration** (ou redémarrez votre terminal) :
+   ```bash
+   source ~/.bashrc
+   ```
+
+### ✅ Valider l'installation du SDK
+Vérifiez que les commandes `flutter` et `dart` sont bien reconnues par votre terminal :
+
+```bash
+flutter --version
+dart --version
+```
+
+---
+
+## 💻 3. Installer l'IDE (VS Code ou Android Studio)
+
+1. Installez **Visual Studio Code** ou **Android Studio**.
+2. Ajoutez l'extension officielle **Flutter** (elle installera automatiquement l'extension **Dart**).
+
+### 🩺 Diagnostic final avec Flutter Doctor
+Exécutez la commande suivante pour vérifier l'état global de votre environnement et identifier les éventuels composants manquants :
+
+```bash
+flutter doctor
+```
