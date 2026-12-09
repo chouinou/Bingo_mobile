@@ -1,3 +1,15 @@
+## 🧱 Stack Technique & Architecture
+
+Cette application repose sur une architecture moderne et évolutive, alignée sur les recommandations officielles de **Flutter** :
+
+* **📱 Framework & Langage :** [Flutter](https://flutter.dev) & [Dart](https://dart.dev)
+* **🏗️ Architecture & Design Pattern :** **MVVM** (*Model – View – ViewModel*) — *Recommandé par la [documentation officielle de Flutter](https://flutter.dev) pour une séparation claire entre l'interface utilisateur et la logique métier.*
+* **🔄 Gestion d'état (State Management) :** [Riverpod](https://riverpod.dev) — *Gestion réactive, sécurisée et testable de l'état de l'application.*
+* **💾 Persistance des données (Local) :** [SQLite](https://flutter.dev) — *Stockage local rapide et fiable pour le mode hors-ligne et le cache.*
+* **☁️ Gestion de base de données (Cloud) :** [Firebase](https://google.com) — *Synchronisation en temps réel, authentification et stockage cloud.*
+
+---
+
 # 🚀 Guide d'installation de Flutter & Dart sur Ubuntu
 
 > 💡 **Note :** Selon votre système d'exploitation, l'installation peut différer car **Flutter** et **Dart** doivent être installés nativement sur votre machine.
