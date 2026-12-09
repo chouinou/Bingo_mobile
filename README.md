@@ -7,35 +7,10 @@
   <p>
     A mobile app for a non-profit organization [Bingo !](https://assobingo.fr)
   </p>
-  
-  
-<!-- Badges -->
-<p>
-  <a href="https://github.com/Louis3797/awesome-readme-template/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/Louis3797/awesome-readme-template" alt="contributors" />
-  </a>
-  <a href="">
-    <img src="https://img.shields.io/github/last-commit/Louis3797/awesome-readme-template" alt="last update" />
-  </a>
-  <a href="https://github.com/Louis3797/awesome-readme-template/network/members">
-    <img src="https://img.shields.io/github/forks/Louis3797/awesome-readme-template" alt="forks" />
-  </a>
-  <a href="https://github.com/Louis3797/awesome-readme-template/stargazers">
-    <img src="https://img.shields.io/github/stars/Louis3797/awesome-readme-template" alt="stars" />
-  </a>
-  <a href="https://github.com/Louis3797/awesome-readme-template/issues/">
-    <img src="https://img.shields.io/github/issues/Louis3797/awesome-readme-template" alt="open issues" />
-  </a>
-  <a href="https://github.com/Louis3797/awesome-readme-template/blob/master/LICENSE">
-    <img src="https://img.shields.io/github/license/Louis3797/awesome-readme-template.svg" alt="license" />
-  </a>
-</p>
-   
+    
 <h4>
-    <a href="https://github.com/Louis3797/awesome-readme-template/">Demo</a>
-  <span> · </span>
-    <a href="https://github.com/Louis3797/awesome-readme-template">Documentation</a>
-  </h4>
+    <a href="">Demo</a>
+</h4>
 </div>
 
 <br />
@@ -82,8 +57,8 @@ This app relies on a modern and evolutive architecture, aligned on the official 
 * **📱 Framework & Langage :** [Flutter](https://flutter.dev) & [Dart](https://dart.dev)
 * **🏗️ Architecture & Design Pattern :** **MVVM** (*Model – View – ViewModel*) — *recommended by [Flutter official documentation](https://flutter.dev) to separate user interface and business logic.*
 * **🔄 State Management :** [Riverpod](https://riverpod.dev) — *Responsive, secure, and testable application state management.*
-* **💾 Persistance des données (Local) :** [SQLite](https://flutter.dev) — *Fast and reliable local storage for offline mode and cache.*
-* **☁️ Gestion de base de données (Cloud) :** [Firebase](https://google.com) — *Real-time synchronization, authentication, and cloud storage.*
+* **💾 Data Persistence (Local) :** [SQLite](https://flutter.dev) — *Fast and reliable local storage for offline mode and cache.*
+* **☁️ Database Management (Cloud) :** [Firebase](https://google.com) — *Real-time synchronization, authentication, and cloud storage.*
 
 <!-- Features -->
 ### :dart: Features
