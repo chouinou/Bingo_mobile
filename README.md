@@ -123,3 +123,25 @@ flutter doctor
    flutter doctor
    ```
 ---
+## 🚀 Démarrer le projet
+### 📥 1. Récupérer le code source (Git)
+* **Si vous installez le projet pour la première fois (Clone) :**
+```bash
+git clone git@github.com:chouinou/Bingo_mobile.git
+cd Bingo_mobile
+```
+* **Si le projet est déjà sur votre machine (Pull) :**
+```bash
+git pull origin main
+```
+> 💡 *Remplacez `main` par le nom de votre branche de travail si nécessaire.*
+---
+### 📦 2. Installer les dépendances (Packages)
+Une fois dans le dossier du projet, téléchargez tous les packages requis (Riverpod, SQLite, Firebase, etc.) :
+```bash
+flutter pub get update
+flutter pub get upgrade
+flutter pub get
+```
+---
+
