@@ -1,16 +1,19 @@
 import 'package:material_ui/material_ui.dart' ;
+import 'package:bingo_mobile/ui/core/AppScaffold.dart' ;
 
-class Registration extends StatelessWidget {
-  final String title;
-  const new({super.key});
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-      ),
+    return const AppScaffold(
+      title: 'Accueil',
+      selectedIndex: 0,
       body: Center(
+        child: Text(
+          'Bienvenue sur mon application !',
+          style: TextStyle(fontSize: 22),
+        ),
       ),
     );
   }
