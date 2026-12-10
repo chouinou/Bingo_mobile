@@ -74,7 +74,7 @@ class AppScaffold extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.person),
               title: const Text('Comptage'),
-              selected: selectedIndex == 1,
+              selected: selectedIndex == 0,
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushReplacementNamed(
