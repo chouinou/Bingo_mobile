@@ -47,6 +47,15 @@ class _RegistrationState extends State<Registration> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    Image.asset(
+                      'assets/logo_full.png',
+                      width: 150,
+                      height: 150,
+                      fit: BoxFit.contain,
+                    ),
+
+                    const SizedBox(height: 15),
+
                     const Text(
                       'Connexion',
                       textAlign: TextAlign.center,
