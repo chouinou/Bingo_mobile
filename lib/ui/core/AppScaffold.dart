@@ -19,7 +19,7 @@ class AppScaffold extends StatelessWidget {
       // AppBar commune
       appBar: AppBar(
         title: Text(title),
-        backgroundColor: Colors.orange,
+        backgroundColor: const Color.fromARGB(255,241,133,14),
         foregroundColor: Colors.white,
         elevation: 2,
       ),
@@ -46,7 +46,7 @@ class AppScaffold extends StatelessWidget {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    'Toutes les fonctionnalités',
+                    'Bingo !',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -72,7 +72,7 @@ class AppScaffold extends StatelessWidget {
 
             // Comptage
             ListTile(
-              leading: const Icon(Icons.person),
+              leading: const Icon(Icons.add_box_outlined),
               title: const Text('Comptage'),
               selected: selectedIndex == 0,
               onTap: () {
@@ -85,7 +85,7 @@ class AppScaffold extends StatelessWidget {
             ),
             // Bilan
             ListTile(
-              leading: const Icon(Icons.person),
+              leading: const Icon(Icons.assignment_turned_in_outlined),
               title: const Text('Bilan'),
               selected: selectedIndex == 2,
               onTap: () {
@@ -98,7 +98,7 @@ class AppScaffold extends StatelessWidget {
             ),
             // Planning
             ListTile(
-              leading: const Icon(Icons.person),
+              leading: const Icon(Icons.calendar_month_outlined),
               title: const Text('Planning'),
               selected: selectedIndex == 3,
               onTap: () {
@@ -111,7 +111,7 @@ class AppScaffold extends StatelessWidget {
             ),
             //To do list
             ListTile(
-              leading: const Icon(Icons.person),
+              leading: const Icon(Icons.check_circle_outline_outlined),
               title: const Text('To-dos'),
               selected: selectedIndex == 4,
               onTap: () {
