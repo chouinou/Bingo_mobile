@@ -18,13 +18,6 @@ class _RegistrationState extends State<Registration> {
   if (_formKey.currentState!.validate()) {
     final email = _emailController.text;
     final password = _passwordController.text;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Formulaire valide pour $email'),
-          backgroundColor: Colors.green,
-        ),
-      );
   }
 }
   // dispose() sert à libérer les controllers quand la page est quittée
