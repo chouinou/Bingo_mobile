@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart' ;
+import 'package:bingo_mobile/ui/todo/widgets/add_task_screen.dart';
+import 'package:bingo_mobile/ui/core/SpeedDial.dart';
 
 class AppScaffold extends StatelessWidget {
   final String title;
   final Widget body;
   final int selectedIndex;
-  final Widget? floatingActionButton;
   final List<Widget>? actions;
 
   const AppScaffold({
     super.key,
     required this.title,
     required this.body,
-    this.floatingActionButton,
     this.selectedIndex = 0,
     this.actions,
   });
@@ -130,7 +130,25 @@ class AppScaffold extends StatelessWidget {
       ),
       
       body: body,
-      floatingActionButton: floatingActionButton, 
+      floatingActionButton: SpeedDial(
+        actions: [
+          SpeedDialAction(
+            icon: Icons.assignment_turned_in_outlined,
+            label: 'Nouveau bilan',
+            onPressed: () {
+              // à brancher quand l'écran du bilan existera
+            },
+          ),
+          SpeedDialAction(
+            icon: Icons.check_circle_outline,
+            label: 'Nouvelle tâche',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AddTaskScreen()),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
