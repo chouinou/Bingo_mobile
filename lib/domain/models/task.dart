@@ -2,14 +2,14 @@ enum Priority { low, medium, high }
 const defaultProject = 'Non classée';
 
 class Task {
-  Task({
+  Task({  
     required this.title,
     this.isDone = false,
     this.description = '',
     required this.dueDate,
     this.project = defaultProject,
     this.priority = Priority.medium,
-    this.members = const [],          // dans le constructeur
+    this.members = const [],
   });
 
   Task copyWith({bool? isDone, String? project}) {
