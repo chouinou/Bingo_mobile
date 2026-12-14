@@ -1,36 +1,39 @@
-
 import 'package:material_ui/material_ui.dart' ;
 
 class AppScaffold extends StatelessWidget {
   final String title;
   final Widget body;
   final int selectedIndex;
+  final Widget? floatingActionButton;
+  final List<Widget>? actions;
 
   const AppScaffold({
     super.key,
     required this.title,
     required this.body,
+    this.floatingActionButton,
     this.selectedIndex = 0,
+    this.actions,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // AppBar commune
+      // Shared app bar
       appBar: AppBar(
         title: Text(title),
+        actions: actions,           // nouveau
         backgroundColor: const Color.fromARGB(255,241,133,14),
         foregroundColor: Colors.white,
         elevation: 2,
       ),
 
-      // Menu latéral
+      // Lateral menu
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
 
-            // En-tête du Drawer
             const DrawerHeader(
               decoration: BoxDecoration(
                 color: Colors.orange,
@@ -74,7 +77,7 @@ class AppScaffold extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.add_box_outlined),
               title: const Text('Comptage'),
-              selected: selectedIndex == 0,
+              selected: selectedIndex == 1,
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushReplacementNamed(
@@ -125,8 +128,9 @@ class AppScaffold extends StatelessWidget {
           ]
         ),
       ),
-      // Contenu de la page
+      
       body: body,
+      floatingActionButton: floatingActionButton, 
     );
   }
 }
