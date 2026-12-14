@@ -1,6 +1,9 @@
-import 'package:material_ui/material_ui.dart' ;
+
+import 'package:material_ui/material_ui.dart';
+
 import 'package:bingo_mobile/ui/todo/widgets/add_task_screen.dart';
-import 'package:bingo_mobile/ui/core/SpeedDial.dart';
+import 'package:bingo_mobile/ui/summary/widgets/add_summary_screen.dart';
+import 'package:bingo_mobile/ui/core/speed_dial.dart';
 
 class AppScaffold extends StatelessWidget {
   final String title;
@@ -19,21 +22,18 @@ class AppScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Shared app bar
       appBar: AppBar(
         title: Text(title),
-        actions: actions,           // nouveau
-        backgroundColor: const Color.fromARGB(255,241,133,14),
+        actions: actions,
+        backgroundColor: const Color.fromARGB(255, 241, 133, 14),
         foregroundColor: Colors.white,
         elevation: 2,
       ),
 
-      // Lateral menu
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-
             const DrawerHeader(
               decoration: BoxDecoration(
                 color: Colors.orange,
@@ -59,92 +59,82 @@ class AppScaffold extends StatelessWidget {
               ),
             ),
 
-            // Accueil
             ListTile(
               leading: const Icon(Icons.home),
               title: const Text('Accueil'),
               selected: selectedIndex == 0,
               onTap: () {
                 Navigator.pop(context);
-                Navigator.pushReplacementNamed(
-                  context,
-                  '/',
-                );
+                Navigator.pushReplacementNamed(context, '/');
               },
             ),
 
-            // Comptage
             ListTile(
               leading: const Icon(Icons.add_box_outlined),
               title: const Text('Comptage'),
               selected: selectedIndex == 1,
               onTap: () {
                 Navigator.pop(context);
-                Navigator.pushReplacementNamed(
-                  context,
-                  '/Comptage',
-                );
+                Navigator.pushReplacementNamed(context, '/Comptage');
               },
             ),
-            // Bilan
+
             ListTile(
               leading: const Icon(Icons.assignment_turned_in_outlined),
               title: const Text('Bilan'),
               selected: selectedIndex == 2,
               onTap: () {
                 Navigator.pop(context);
-                Navigator.pushReplacementNamed(
-                  context,
-                  '/Bilan',
-                );
+                Navigator.pushReplacementNamed(context, '/Bilan');
               },
             ),
-            // Planning
+
             ListTile(
               leading: const Icon(Icons.calendar_month_outlined),
               title: const Text('Planning'),
               selected: selectedIndex == 3,
               onTap: () {
                 Navigator.pop(context);
-                Navigator.pushReplacementNamed(
-                  context,
-                  '/Planning',
-                );
+                Navigator.pushReplacementNamed(context, '/Planning');
               },
             ),
-            //To do list
+
             ListTile(
               leading: const Icon(Icons.check_circle_outline_outlined),
               title: const Text('To-dos'),
               selected: selectedIndex == 4,
               onTap: () {
                 Navigator.pop(context);
-                Navigator.pushReplacementNamed(
-                  context,
-                  '/To_dos',
-                );
+                Navigator.pushReplacementNamed(context, '/To_dos');
               },
-            )
-          ]
+            ),
+          ],
         ),
       ),
-      
+
       body: body,
+
       floatingActionButton: SpeedDial(
         actions: [
           SpeedDialAction(
             icon: Icons.assignment_turned_in_outlined,
             label: 'Nouveau bilan',
-            onPressed: () {
-              // à brancher quand l'écran du bilan existera
-            },
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const AddSummaryScreen(),
+              ),
+            ),
           ),
+
           SpeedDialAction(
             icon: Icons.check_circle_outline,
             label: 'Nouvelle tâche',
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const AddTaskScreen()),
+              MaterialPageRoute(
+                builder: (_) => const AddTaskScreen(),
+              ),
             ),
           ),
         ],
