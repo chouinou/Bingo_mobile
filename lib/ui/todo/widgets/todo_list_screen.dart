@@ -87,13 +87,6 @@ class TodoListScreen extends ConsumerWidget {
             onPressed: () => _addProject(context, ref),
         ),
       ],
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const AddTaskScreen()),
-        ),
-        child: const Icon(Icons.add),
-      ),
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [
