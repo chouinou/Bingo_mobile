@@ -32,8 +32,11 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     });
   }
 
+  
   Widget _dayCard(DateTime day, List<Shift> shifts) {
-    final dayShifts = shifts.where((s) => isSameDay(s.start, day)).toList();
+    final dayShifts = shifts
+        .where((s) => isSameDay(s.start, day))
+        .toList();
 
     return Card(
       child: Column(
@@ -46,27 +49,61 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
+
           if (dayShifts.isEmpty)
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: Text('Aucun créneau', style: TextStyle(color: Colors.grey)),
+              child: Text(
+                'Aucun créneau',
+                style: TextStyle(color: Colors.grey),
+              ),
             )
           else
             for (final s in dayShifts)
               ListTile(
-                title: Text('${formatHour(s.start)} – ${formatHour(s.end)}'),
-                subtitle: s.breakMinutes > 0
-                    ? Text('Pause : ${s.breakMinutes} min')
-                    : null,
+                title: Text(
+                  '${formatHour(s.start)} – ${formatHour(s.end)}',
+                ),
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 4),
+
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.location_on_outlined,
+                          size: 16,
+                          color: Color(0xFFF1850E),
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(s.location),
+                        ),
+                      ],
+                    ),
+
+                    if (s.breakMinutes > 0)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          'Pause : ${s.breakMinutes} min',
+                        ),
+                      ),
+                  ],
+                ),
                 trailing: Text(
                   formatDuration(s.worked),
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
         ],
       ),
     );
   }
+
 
   Widget _hoursCard(HoursReport report) {
     final color = hoursColor(report.status);
