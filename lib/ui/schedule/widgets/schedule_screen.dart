@@ -7,6 +7,8 @@ import 'package:bingo_mobile/ui/core/format.dart';
 import 'package:bingo_mobile/ui/schedule/view_models/shift_list.dart';
 import 'package:bingo_mobile/domain/services/hours_calculator.dart';
 import 'package:bingo_mobile/ui/schedule/view_models/absence_list.dart';
+import 'package:bingo_mobile/ui/schedule/widgets/hours_status.dart';
+import 'package:bingo_mobile/ui/schedule/widgets/hours_recap_screen.dart';
 
 class ScheduleScreen extends ConsumerStatefulWidget {
   const ScheduleScreen({super.key});
@@ -67,17 +69,8 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
   }
 
   Widget _hoursCard(HoursReport report) {
-    final color = switch (report.status) {
-      HoursStatus.under => Colors.orange,
-      HoursStatus.ok => Colors.green,
-      HoursStatus.over => Colors.red,
-    };
-    final message = switch (report.status) {
-      HoursStatus.under => 'Il manque ${formatDuration(-report.difference)}',
-      HoursStatus.ok => 'Heures conformes',
-      HoursStatus.over => '${formatDuration(report.difference)} en trop',
-    };
-
+    final color = hoursColor(report.status);
+    final message = hoursMessage(report);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -145,6 +138,16 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     return AppScaffold(
       title: 'Mon planning',
       selectedIndex: 3,
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.bar_chart),
+          tooltip: 'Heures du mois',
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const HoursRecapScreen()),
+          ),
+        ),
+      ],
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

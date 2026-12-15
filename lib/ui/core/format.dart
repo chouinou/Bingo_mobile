@@ -25,3 +25,5 @@ String formatWeek(DateTime monday) {
   final sunday = DateTime(monday.year, monday.month, monday.day + 6);
   return '${formatDay(monday)} – ${formatDay(sunday)} ${sunday.year}';
 }
+
+String formatMonth(DateTime d) => '${_months[d.month - 1]} ${d.year}';
