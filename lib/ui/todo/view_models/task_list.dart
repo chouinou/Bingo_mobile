@@ -5,7 +5,7 @@ class TaskList extends Notifier<List<Task>> {
   @override
   // Fake list build
   List<Task> build() => [
-    Task(title: 'Faire les courses', dueDate: DateTime.now()),
+    Task(title: 'Ranger le bureau', dueDate: DateTime.now()),
     Task(title: 'Faire encore des trucs', dueDate: DateTime.now()),
   ];
 

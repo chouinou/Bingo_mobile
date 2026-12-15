@@ -1,4 +1,5 @@
 import 'package:bingo_mobile/ui/login/widgets/login.dart';
+import 'package:bingo_mobile/ui/schedule/widgets/schedule_screen.dart';
 import 'package:bingo_mobile/ui/summary/widgets/summary_list_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +23,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/To_dos': (context) => const TodoListScreen(),
         '/Bilan': (context) => const SummaryListScreen(),
+        '/Planning': (context) => const ScheduleScreen(),
       },
     );
   }
