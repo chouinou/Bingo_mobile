@@ -20,12 +20,12 @@ class _AddSummaryScreenState extends ConsumerState<AddSummaryScreen> {
   String? _location ;
   DateTime _date = DateTime.now();
   final List<Weather> _weather = [];
-  final _containerStateController = TextEditingController();
   final _closureReasonController = TextEditingController();
   bool _exceptionalClosure = false;
   TimeOfDay? _openFrom;
   TimeOfDay? _openTo;
   final _detailsController = TextEditingController();
+  final _teamController = TextEditingController();
   int _rating = 0;
   bool _containerClosed = false;
 
@@ -40,13 +40,11 @@ class _AddSummaryScreenState extends ConsumerState<AddSummaryScreen> {
       _location = summary.location;
       _date = summary.date;
       _weather.addAll(summary.weather);
-
-      _containerStateController.text = summary.containerState;
       _closureReasonController.text = summary.closureReason;
       _detailsController.text = summary.details;
-
       _exceptionalClosure = summary.exceptionalClosure;
       _rating = summary.rating;
+      _teamController.text = summary.team;
       _containerClosed = summary.containerClosed;
 
       if (summary.openFrom != null) {
@@ -61,9 +59,9 @@ class _AddSummaryScreenState extends ConsumerState<AddSummaryScreen> {
 
   @override
   void dispose() {
-    _containerStateController.dispose();
     _closureReasonController.dispose();
     _detailsController.dispose();
+    _teamController.dispose();
     super.dispose();
   }
 
@@ -157,6 +155,17 @@ class _AddSummaryScreenState extends ConsumerState<AddSummaryScreen> {
       return;
     }
 
+    if (!_containerClosed) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Tu dois confirmer la fermeture du container avant d\'enregistrer le bilan.',
+          ),
+        ),
+      );
+      return;
+    }
+
     if (_exceptionalClosure && (_openFrom == null || _openTo == null)) {
       messenger.showSnackBar(
         const SnackBar(content: Text('Indique les heures d\'ouverture effective.')),
@@ -168,7 +177,6 @@ class _AddSummaryScreenState extends ConsumerState<AddSummaryScreen> {
       location: location,
       date: _date,
       weather: [..._weather],
-      containerState: _containerStateController.text.trim(),
       exceptionalClosure: _exceptionalClosure,
       openFrom: _exceptionalClosure ? _at(_openFrom) : null,
       openTo: _exceptionalClosure ? _at(_openTo) : null,
@@ -177,6 +185,7 @@ class _AddSummaryScreenState extends ConsumerState<AddSummaryScreen> {
           : '',
       rating: _rating,
       details: _detailsController.text.trim(),
+      team: _teamController.text.trim(),
       containerClosed: _containerClosed,
     );
 
@@ -281,14 +290,6 @@ class _AddSummaryScreenState extends ConsumerState<AddSummaryScreen> {
               ),
             ),
 
-            FormSection(
-              title: 'État du container',
-              child: TextField(
-                controller: _containerStateController,
-                decoration: roundedField('Décris l\'état du container'),
-               )
-            ),
-
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
@@ -346,6 +347,16 @@ class _AddSummaryScreenState extends ConsumerState<AddSummaryScreen> {
                 minLines: 4,
                 maxLines: 8,
                 decoration: roundedField('Raconte ta journée'),
+              ),
+            ),
+
+            FormSection(
+              title: 'Informations concernant l\'équipe',
+              child: TextField(
+                controller: _teamController,
+                minLines: 4,
+                maxLines: 8,
+                decoration: roundedField('Tout ce qui concerne l`équipe'),
               ),
             ),
 

@@ -20,11 +20,11 @@ class Summary{
     this.weather = const [],
     this.openFrom, // starting hour
     this.openTo, // ending hour
-    this.containerState = '',
     this.exceptionalClosure = false,
     this.closureReason = '',
     this.rating = 0,
     this.details = '',
+    this.team = '',
     this.containerClosed = false,
   });
 
@@ -33,11 +33,11 @@ class Summary{
   final List<Weather> weather ;
   final DateTime? openFrom ;
   final DateTime? openTo ;
-  final String containerState ;
   final bool exceptionalClosure ;
   final String closureReason ;
   final int rating ;
   final String details ;
+  final String team ;
   final bool containerClosed ;
 
   String get key => '$location-${date.year}-${date.month}-${date.day}';
