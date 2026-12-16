@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:bingo_mobile/ui/todo/widgets/add_task_screen.dart';
 import 'package:bingo_mobile/ui/summary/widgets/add_summary_screen.dart';
 import 'package:bingo_mobile/ui/core/speed_dial.dart';
+import 'package:bingo_mobile/ui/schedule/widgets/add_shift_screen.dart';
 
 class AppScaffold extends StatelessWidget {
   final String title;
@@ -135,6 +136,15 @@ class AppScaffold extends StatelessWidget {
               MaterialPageRoute(
                 builder: (_) => const AddTaskScreen(),
               ),
+            ),
+          ),
+
+          SpeedDialAction(
+            icon: Icons.schedule,
+            label: 'Nouveau créneau',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AddShiftScreen()),
             ),
           ),
         ],
