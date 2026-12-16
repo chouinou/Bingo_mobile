@@ -5,6 +5,8 @@ import 'package:bingo_mobile/ui/todo/widgets/add_task_screen.dart';
 import 'package:bingo_mobile/ui/summary/widgets/add_summary_screen.dart';
 import 'package:bingo_mobile/ui/core/speed_dial.dart';
 import 'package:bingo_mobile/ui/schedule/widgets/add_shift_screen.dart';
+import 'package:bingo_mobile/ui/schedule/widgets/add_absence_screen.dart';
+import 'package:bingo_mobile/ui/schedule/widgets/add_event_screen.dart';
 
 class AppScaffold extends StatelessWidget {
   final String title;
@@ -145,6 +147,23 @@ class AppScaffold extends StatelessWidget {
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const AddShiftScreen()),
+            ),
+          ),
+
+          SpeedDialAction(
+            icon: Icons.event_busy,
+            label: 'Nouvelle absence',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AddAbsenceScreen()),
+            ),
+          ),
+          SpeedDialAction(
+            icon: Icons.event,
+            label: 'Nouvel événement',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AddEventScreen()),
             ),
           ),
         ],

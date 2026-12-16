@@ -10,6 +10,8 @@ String weekdayName(DateTime d) => _weekdays[d.weekday - 1];
 
 String formatDay(DateTime d) => '${d.day} ${_months[d.month - 1]}';
 
+String formatDate(DateTime d) => '${d.day}/${d.month}/${d.year}';
+
 String formatHour(DateTime d) =>
     '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 

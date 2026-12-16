@@ -7,7 +7,9 @@ import 'package:bingo_mobile/ui/core/form_section.dart';
 import 'package:bingo_mobile/ui/schedule/view_models/shift_list.dart';
 
 class AddShiftScreen extends ConsumerStatefulWidget {
-  const AddShiftScreen({super.key});
+  const AddShiftScreen({super.key, this.shift});
+
+  final Shift? shift; 
 
   @override
   ConsumerState<AddShiftScreen> createState() => _AddShiftScreenState();
@@ -21,6 +23,20 @@ class _AddShiftScreenState extends ConsumerState<AddShiftScreen> {
   TimeOfDay? _end;
   final _breakController = TextEditingController();
   String? _location;
+
+  @override
+  void initState() {
+    super.initState();
+    final shift = widget.shift;
+    if (shift != null) {
+      _employeeId = shift.employeeId;
+      _location = shift.location;
+      _date = shift.start;
+      _start = TimeOfDay.fromDateTime(shift.start);
+      _end = TimeOfDay.fromDateTime(shift.end);
+      _breakController.text = shift.breakMinutes.toString();
+    }
+  }
 
   @override
   void dispose() {
@@ -79,15 +95,15 @@ class _AddShiftScreenState extends ConsumerState<AddShiftScreen> {
 
   void _save() {
     final messenger = ScaffoldMessenger.of(context);
-
-    if (_location == null) {
+    final location = _location;
+    if (location == null) {
       messenger.showSnackBar(
         const SnackBar(
           content: Text('Choisis un lieu pour enregistrer le créneau.'),
         ),
       );
       return;
-    }
+}
 
     if (_start == null || _end == null) {
       messenger.showSnackBar(
@@ -130,27 +146,57 @@ class _AddShiftScreenState extends ConsumerState<AddShiftScreen> {
       return;
     }
 
-    final shift = Shift(
-      // need to change id method when DB setup
-      id: _employeeId,
+    final newShift = Shift(
+      id: widget.shift?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
       employeeId: _employeeId,
+      location: location,
       start: start,
       end: end,
       breakMinutes: breakMinutes,
-      location: _location!,
-      createdBy: ref.read(currentEmployeeIdProvider),
+      createdBy: widget.shift?.createdBy ?? ref.read(currentEmployeeIdProvider),
     );
 
     final notifier = ref.read(shiftListProvider.notifier);
+      if (widget.shift == null) {
+        notifier.add(newShift);
+      } else {
+        notifier.update(newShift);
+      }
 
-    notifier.add(shift);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            widget.shift == null ? 'Créneau enregistré.' : 'Créneau modifié.',
+          ),
+        ),
+      );
 
-    messenger.showSnackBar(
-      const SnackBar(
-        content: Text('Créneau enregistré.'),
+      Navigator.pop(context);
+  }
+
+  Future<void> _confirmDelete() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Supprimer ce créneau ?'),
+        content: const Text('Cette action est définitive.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Supprimer'),
+          ),
+        ],
       ),
     );
+    if (confirmed != true || !mounted) return;
 
+    ref.read(shiftListProvider.notifier).remove(widget.shift!.id);
+    messenger.showSnackBar(const SnackBar(content: Text('Créneau supprimé.')));
     Navigator.pop(context);
   }
 
@@ -163,8 +209,8 @@ class _AddShiftScreenState extends ConsumerState<AddShiftScreen> {
         surfaceTintColor: Colors.transparent,
         automaticallyImplyLeading: false,
         centerTitle: true,
-        title: const Text('Nouveau créneau'),
-        actions: [
+          title: Text(widget.shift == null ? 'Nouveau créneau' : 'Modifier le créneau'),       
+          actions: [
           IconButton(
             icon: const Icon(Icons.close),
             onPressed: () => Navigator.pop(context),
@@ -265,12 +311,32 @@ class _AddShiftScreenState extends ConsumerState<AddShiftScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: const StadiumBorder(),
                 ),
-                child: const Text(
-                  'Enregistrer le créneau',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                child: Text(
+                  widget.shift == null
+                      ? 'Enregistrer le créneau'
+                      : 'Modifier le créneau',
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
+
+            if (widget.shift != null) ...[
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: _confirmDelete,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.red,
+                    side: const BorderSide(color: Colors.red),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: const StadiumBorder(),
+                  ),
+                  child: const Text('Supprimer le créneau'),
+                ),
+              ),
+            ],
           ],
         ),
       ),
