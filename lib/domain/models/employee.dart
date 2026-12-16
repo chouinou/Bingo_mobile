@@ -16,3 +16,10 @@ const employees = [
   Employee(id: 'mathieu', name: 'Mathieu', weeklyHours: 5),
   Employee(id: 'matthieu', name: 'Matthieu', weeklyHours: 8),
 ];
+
+String employeeName(String id) {
+  for (final e in employees) {
+    if (e.id == id) return e.name;
+  }
+  return id;
+}

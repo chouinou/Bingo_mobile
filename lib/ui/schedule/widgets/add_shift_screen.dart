@@ -5,6 +5,8 @@ import 'package:bingo_mobile/domain/models/shift.dart';
 import 'package:bingo_mobile/ui/core/current_user.dart';
 import 'package:bingo_mobile/ui/core/form_section.dart';
 import 'package:bingo_mobile/ui/schedule/view_models/shift_list.dart';
+import 'package:bingo_mobile/domain/services/planning_rules.dart';
+import 'package:bingo_mobile/ui/schedule/view_models/absence_list.dart';
 
 class AddShiftScreen extends ConsumerStatefulWidget {
   const AddShiftScreen({super.key, this.shift});
@@ -95,6 +97,7 @@ class _AddShiftScreenState extends ConsumerState<AddShiftScreen> {
 
   void _save() {
     final messenger = ScaffoldMessenger.of(context);
+
     final location = _location;
     if (location == null) {
       messenger.showSnackBar(
@@ -143,6 +146,19 @@ class _AddShiftScreenState extends ConsumerState<AddShiftScreen> {
           content: Text('La pause doit être inférieure à la durée du créneau.'),
         ),
       );
+      return;
+    }
+
+    final problem = checkShift(
+      employeeId: _employeeId,
+      start: start,
+      end: end,
+      shifts: ref.read(shiftListProvider),
+      absences: ref.read(absenceListProvider),
+      ignoreShiftId: widget.shift?.id,
+    );
+    if (problem != null) {
+      messenger.showSnackBar(SnackBar(content: Text(problem)));
       return;
     }
 

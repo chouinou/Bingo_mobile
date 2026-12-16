@@ -94,18 +94,26 @@ class AppScaffold extends StatelessWidget {
 
             ListTile(
               leading: const Icon(Icons.calendar_month_outlined),
-              title: const Text('Planning'),
+              title: const Text('Mon planning'),
               selected: selectedIndex == 3,
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushReplacementNamed(context, '/Planning');
               },
             ),
-
+            ListTile(
+              leading: const Icon(Icons.event_note_outlined),
+              title: const Text('Calendrier général'),
+              selected: selectedIndex == 4,
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushReplacementNamed(context, '/Calendrier');
+              },
+            ),
             ListTile(
               leading: const Icon(Icons.check_circle_outline_outlined),
               title: const Text('To-dos'),
-              selected: selectedIndex == 4,
+              selected: selectedIndex == 5,
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushReplacementNamed(context, '/To_dos');
