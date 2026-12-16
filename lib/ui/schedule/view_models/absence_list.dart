@@ -27,6 +27,13 @@ class AbsenceList extends Notifier<List<Absence>> {
   void remove(String id) {
     state = state.where((a) => a.id != id).toList();
   }
+
+  void update(Absence newAbsence) {
+    state = [
+      for (final a in state)
+        if (a.id == newAbsence.id) newAbsence else a,
+    ];
+  }
 }
 
 final absenceListProvider =

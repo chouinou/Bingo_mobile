@@ -1,4 +1,12 @@
-enum AbsenceType {leave, sick, holiday, other}
+enum AbsenceType {
+  leave('Congé'),
+  sick('Maladie'),
+  holiday('Jour férié'),
+  other('Autre');
+
+  const AbsenceType(this.label);
+  final String label;
+}
 
 class Absence {
   const Absence ({
