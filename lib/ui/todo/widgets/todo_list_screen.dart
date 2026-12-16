@@ -71,7 +71,7 @@ class TodoListScreen extends ConsumerWidget {
     final projects = ref.watch(projectListProvider);
     return AppScaffold(
       title: 'Les tâches',
-      selectedIndex: 4,
+      selectedIndex: 5,
       actions: [                  // nouveau bloc
         IconButton(
           icon: const Icon(Icons.dashboard_customize_outlined),
