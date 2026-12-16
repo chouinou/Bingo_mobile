@@ -6,6 +6,8 @@ import 'package:bingo_mobile/ui/core/current_user.dart';
 import 'package:bingo_mobile/ui/core/form_section.dart';
 import 'package:bingo_mobile/ui/core/format.dart';
 import 'package:bingo_mobile/ui/schedule/view_models/absence_list.dart';
+import 'package:bingo_mobile/domain/services/planning_rules.dart';
+import 'package:bingo_mobile/ui/schedule/view_models/shift_list.dart';
 
 class AddAbsenceScreen extends ConsumerStatefulWidget {
   const AddAbsenceScreen({super.key, this.absence});
@@ -56,6 +58,19 @@ class _AddAbsenceScreenState extends ConsumerState<AddAbsenceScreen> {
   void _save() {
     final messenger = ScaffoldMessenger.of(context);
     final isNew = widget.absence == null;
+
+    final problem = checkAbsence(
+      employeeId: _employeeId,
+      startDate: _startDate,
+      endDate: _endDate,
+      shifts: ref.read(shiftListProvider),
+      absences: ref.read(absenceListProvider),
+      ignoreAbsenceId: widget.absence?.id,
+    );
+    if (problem != null) {
+      messenger.showSnackBar(SnackBar(content: Text(problem)));
+      return;
+    }
 
     final newAbsence = Absence(
       id: widget.absence?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
