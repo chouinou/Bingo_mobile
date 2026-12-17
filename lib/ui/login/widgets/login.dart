@@ -19,10 +19,10 @@ class _RegistrationState extends State<Registration> {
     final email = _emailController.text;
     final password = _passwordController.text;
     // Temporary for testing login goes to todos
-    Navigator.pushReplacementNamed(context, '/To_dos');
+    Navigator.pushReplacementNamed(context, '/Accueil');
   }
 }
-  // dispose() sert à libérer les controllers quand la page est quittée
+
   @override
   void dispose() {
     _emailController.dispose();

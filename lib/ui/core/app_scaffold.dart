@@ -68,7 +68,7 @@ class AppScaffold extends StatelessWidget {
               selected: selectedIndex == 0,
               onTap: () {
                 Navigator.pop(context);
-                Navigator.pushReplacementNamed(context, '/');
+                Navigator.pushReplacementNamed(context, '/Accueil');
               },
             ),
 

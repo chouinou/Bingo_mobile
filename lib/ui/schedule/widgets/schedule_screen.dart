@@ -10,11 +10,9 @@ import 'package:bingo_mobile/ui/schedule/view_models/absence_list.dart';
 import 'package:bingo_mobile/ui/schedule/widgets/hours_status.dart';
 import 'package:bingo_mobile/ui/schedule/widgets/hours_recap_screen.dart';
 import 'package:bingo_mobile/domain/models/absence.dart';
-import 'package:bingo_mobile/ui/schedule/widgets/add_absence_screen.dart';
-import 'package:bingo_mobile/ui/schedule/widgets/add_shift_screen.dart';
 import 'package:bingo_mobile/domain/models/planning_event.dart';
 import 'package:bingo_mobile/ui/schedule/view_models/event_list.dart';
-import 'package:bingo_mobile/ui/schedule/widgets/add_event_screen.dart';
+import 'package:bingo_mobile/ui/schedule/widgets/day_card.dart';
 
 class ScheduleScreen extends ConsumerStatefulWidget {
   const ScheduleScreen({super.key});
@@ -37,73 +35,6 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
           _weekStart.year, _weekStart.month, _weekStart.day + 7 * weeks);
     });
   }
-
-  
-  Widget _dayCard(DateTime day, List<Shift> shifts, List<Absence> absences, List<PlanningEvent> events) {
-    final dayShifts = shifts.where((s) => isSameDay(s.start, day)).toList();
-    final dayAbsences = absences.where((a) => absenceCoversDay(a, day)).toList();
-    final dayEvents = events.where((e) => isSameDay(e.start, day)).toList();
-    return Card(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              '${weekdayName(day)} ${formatDay(day)}',
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-
-          for (final a in dayAbsences)
-            ListTile(
-              leading: const Icon(Icons.beach_access_outlined),
-              title: Text(a.type.label),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => AddAbsenceScreen(absence: a)),
-              ),
-            ),
-
-          for (final s in dayShifts)
-            ListTile(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => AddShiftScreen(shift: s)),
-              ),
-              title: Text('${formatHour(s.start)} – ${formatHour(s.end)}'),
-              isThreeLine: s.breakMinutes > 0,
-              subtitle: Text(
-                s.location +
-                    (s.breakMinutes > 0 ? '\nPause : ${s.breakMinutes} min' : ''),
-              ),
-              trailing: Text(
-                formatDuration(s.worked),
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
-
-          for (final e in dayEvents)
-            ListTile(
-              leading: const Icon(Icons.event),
-              title: Text(e.title),
-              subtitle: Text('${formatHour(e.start)} – ${formatHour(e.end)}'),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => AddEventScreen(event: e)),
-              ),
-            ),
-
-          if (dayShifts.isEmpty && dayAbsences.isEmpty && dayEvents.isEmpty)
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: Text('Aucun créneau', style: TextStyle(color: Colors.grey)),
-            ),
-        ],
-      ),
-    );
-  }
-
 
   Widget _hoursCard(HoursReport report) {
     final color = hoursColor(report.status);
@@ -226,11 +157,11 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
           _hoursCard(report),
           if (!hasRest) _restAlert(),
           for (var i = 0; i < 7; i++)
-            _dayCard(
-              DateTime(_weekStart.year, _weekStart.month, _weekStart.day + i),
-              shifts,
-              absences,
-              events,
+            DayCard(
+              day: DateTime(_weekStart.year, _weekStart.month, _weekStart.day + i),
+              shifts: shifts,
+              absences: absences,
+              events: events,
             ),
         ],
       ),

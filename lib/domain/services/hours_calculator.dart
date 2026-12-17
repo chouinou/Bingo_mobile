@@ -60,9 +60,11 @@ int _absentDays(
   return count;
 }
 
-bool absenceCoversDay(Absence a, DateTime day) =>
-    !day.isBefore(_dateOnly(a.startDate)) &&
-    !day.isAfter(_dateOnly(a.endDate));
+bool absenceCoversDay(Absence a, DateTime day) {
+  final d = _dateOnly(day);
+  return !d.isBefore(_dateOnly(a.startDate)) &&
+      !d.isAfter(_dateOnly(a.endDate));
+}
 
 int _daysBetween(DateTime from, DateTime to) {
   var days = 0;

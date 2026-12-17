@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bingo_mobile/ui/todo/widgets/todo_list_screen.dart';
 import 'package:bingo_mobile/ui/summary/widgets/summary_list_screen.dart';
 import 'package:bingo_mobile/ui/schedule/widgets/calendar_screen.dart';
-
+import 'package:bingo_mobile/ui/home/widgets/home_screen.dart';
 void main() {
   runApp(ProviderScope(child: const MyApp()));
 }
@@ -22,10 +22,11 @@ class MyApp extends StatelessWidget {
       ),
       home: const Registration(),
       routes: {
-        '/To_dos': (context) => const TodoListScreen(),
+        '/Accueil': (context) => const HomeScreen(),
         '/Bilan': (context) => const SummaryListScreen(),
         '/Calendrier': (context) => const CalendarScreen(),
         '/Planning': (context) => const ScheduleScreen(),
+        '/To_dos': (context) => const TodoListScreen(),
       },
     );
   }
