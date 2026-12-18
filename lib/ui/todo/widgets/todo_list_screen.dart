@@ -3,7 +3,7 @@ import 'package:bingo_mobile/domain/models/task.dart';
 import 'package:bingo_mobile/ui/todo/view_models/task_list.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bingo_mobile/ui/todo/widgets/add_task_screen.dart';
-import 'package:bingo_mobile/ui/core/app_scaffold.dart';
+import 'package:bingo_mobile/ui/core/shared/app_scaffold.dart';
 import 'package:bingo_mobile/ui/todo/widgets/task_template_screen.dart';
 import 'package:bingo_mobile/ui/todo/view_models/project_list.dart';
 
@@ -117,7 +117,7 @@ class TodoListScreen extends ConsumerWidget {
               ),
             ),
         ],
-      ),    
+      ),
     );
   }
 }

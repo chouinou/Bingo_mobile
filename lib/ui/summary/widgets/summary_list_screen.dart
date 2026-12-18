@@ -5,11 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bingo_mobile/domain/models/summary.dart';
 import 'package:bingo_mobile/ui/summary/view_models/summary_list.dart';
 import 'package:bingo_mobile/ui/summary/widgets/add_summary_screen.dart';
-import 'package:bingo_mobile/ui/core/app_scaffold.dart';
+import 'package:bingo_mobile/ui/core/shared/app_scaffold.dart';
 
 class SummaryListScreen extends ConsumerWidget {
   const SummaryListScreen({super.key});
-  
+
     Widget _summaryTile(
       BuildContext context,
       Summary summary,

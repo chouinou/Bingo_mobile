@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bingo_mobile/domain/models/summary.dart';
 import 'package:bingo_mobile/ui/summary/view_models/summary_list.dart' ;
-import 'package:bingo_mobile/ui/core/form_section.dart';
+import 'package:bingo_mobile/ui/core/shared/form_section.dart';
 
 class AddSummaryScreen extends ConsumerStatefulWidget {
   final Summary? summary;
@@ -211,7 +211,7 @@ class _AddSummaryScreenState extends ConsumerState<AddSummaryScreen> {
 
     Navigator.pop(context);
   }
-  
+
 
   @override
   Widget build(BuildContext context) {
